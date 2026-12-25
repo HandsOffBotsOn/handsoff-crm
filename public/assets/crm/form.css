@@ -1,0 +1,11 @@
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 "PT Sans","Segoe UI",Arial,sans-serif;color:#24292d;background:#e9ecec;min-height:100vh;display:flex}
+main{margin:auto;display:grid;grid-template-columns:360px 480px;background:#fff;box-shadow:0 10px 40px #1b2a3018}
+aside{background:#20282b;color:#fff;padding:36px 32px;display:flex;flex-direction:column}.mark{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;margin:0}aside h2{font-size:30px;line-height:1.15;margin:48px 0 auto}
+aside ul{list-style:none;padding:0;margin:60px 0 0;font-size:14px}aside li{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #38454a;color:#b9c5c8}aside b{color:#fff;font-weight:600}
+section{padding:36px 38px 38px}h1{font-size:25px;margin:0 0 4px}.note{color:#6b767b;margin:0 0 22px}
+label{display:block;margin-bottom:15px}label span{display:block;font-size:14px;margin-bottom:4px;color:#4b555a}label i{font-style:normal;color:#9aa5a9}
+input,textarea,select{width:100%;font:inherit;padding:10px 12px;border:1px solid #c6cdd0;border-radius:3px;outline-color:#12697a;background:#fff;color:inherit}textarea{resize:vertical}
+.bad input,.bad textarea{border-color:#d2433b}em{display:block;font-style:normal;color:#d2433b;font-size:14px;margin-top:4px}
+button{width:100%;font:inherit;font-weight:700;color:#fff;background:#e4552f;border:0;border-radius:3px;padding:13px;cursor:pointer}button:hover{background:#c94523}
+.sent{min-height:380px;display:flex;flex-direction:column;justify-content:center;border-left:4px solid #5cb270;padding-left:24px}.sent p{margin:6px 0 0;color:#6b767b}
+@media(max-width:860px){body{background:#fff}main{display:block;margin:0;width:100%;box-shadow:none}aside{padding:20px}aside h2{font-size:20px;margin:16px 0 0}aside ul{display:none}section{padding:24px 20px}}

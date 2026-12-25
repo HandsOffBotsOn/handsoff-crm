@@ -1,0 +1,51 @@
+# Personal workspace (local only)
+.workspace/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Composer
+vendor/
+
+# CodeIgniter writable
+!writable/cache/.gitkeep
+!writable/logs/.gitkeep
+!writable/session/.gitkeep
+!writable/uploads/.gitkeep
+!writable/debugbar/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Uploads
+public/uploads/
+
+# PHP
+*.log
+
+# Claude Code (local config, plans, screenshots)
+.claude/
+
+# Keys, dumps and dependencies
+*.sql
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+node_modules/
+
+# Working files, the folders themselves are needed
+writable/*/*
+!writable/*/.gitkeep
