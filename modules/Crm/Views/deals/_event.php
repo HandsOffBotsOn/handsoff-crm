@@ -1,6 +1,6 @@
 <?php
 /** Запись ленты. $e - событие, $staff */
-$who  = $e->type === 'message' && $e->was === 'in' ? 'Клиент' : ($e->user_id ? ($staff[$e->user_id]->name ?? 'Сотрудник') : 'Робот');
+$who  = $e->type === 'message' && $e->was === 'in' ? 'Клиент' : \Modules\Crm\Services\Access::name($e->user_id);
 $icon = ['create' => 'plus', 'note' => 'note', 'stage' => 'stage', 'field' => 'field', 'service' => 'service', 'task' => 'tasks', 'message' => 'chats', 'mail' => 'mail', 'tag' => 'tag', 'file' => 'up'][$e->type] ?? 'note';
 $c    = fn ($name) => (function () use ($name) { foreach (\Modules\Crm\Services\Deals::stages() as $s) if ($s->name === $name) return $s->color; return '#9aa3a8'; })();
 ?>

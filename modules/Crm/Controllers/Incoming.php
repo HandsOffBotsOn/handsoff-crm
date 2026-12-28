@@ -131,7 +131,7 @@ class Incoming extends Crm
         if (! Access::can('export')) {
             return $this->denied();
         }
-        $f = array_filter($this->request->getGet(['q', 'stage', 'user', 'tag', 'from', 'to', 'task', 'reason', 'kind', 'company', 'contact']) ?? []);
+        $f = array_filter($this->request->getGet(['q', 'stage', 'user', 'tag', 'from', 'to', 'task', 'reason', 'kind', 'company', 'contact', 'pipeline']) ?? []);
 
         return $this->response->download('Сделки ' . date('d.m.Y') . '.xlsx', Sheet::make(Importer::export(Deals::find($f))), true);
     }

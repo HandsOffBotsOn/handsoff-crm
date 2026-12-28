@@ -125,6 +125,9 @@ class Deals
             return;
         }
         $need = array_filter(crm('fields')->findAll(), fn ($f) => $f->required_stage_id && isset(self::stages()[$f->required_stage_id]) && self::stages()[$f->required_stage_id]->sort <= $to->sort);
+        if ($need && class_exists(\Modules\Amo\Services\Bridge::class)) {
+            $need = array_filter($need, fn ($field) => \Modules\Amo\Services\Bridge::pipeline($field->required_stage_id) === \Modules\Amo\Services\Bridge::pipeline($to->id));
+        }
         if (! $need) {
             return;
         }
@@ -299,6 +302,13 @@ class Deals
             ->join('crm_companies c', 'c.id = crm_deals.company_id', 'left')->join('crm_contacts p', 'p.id = crm_deals.contact_id', 'left')
             ->join('crm_stages s', 's.id = crm_deals.stage_id')->join('crm_reasons r', 'r.id = crm_deals.reason_id', 'left');
         Access::scope($b, 'crm_deals.user_id');
+        if (!empty($f['pipeline']) && class_exists(\Modules\Amo\Services\Bridge::class)) {
+            if (!is_string($f['pipeline'])) {
+                return [];
+            }
+            $group = \Modules\Amo\Services\Bridge::stages(self::stages(), $f['pipeline']);
+            $b->whereIn('crm_deals.stage_id', array_keys($group) ?: [0]);
+        }
         if (($q = trim($f['q'] ?? '')) !== '') {
             $b->groupStart()->like('crm_deals.title', $q)->orLike('c.name', $q)->orLike('p.name', $q)->orLike('p.email', $q);
             if (strlen($d = preg_replace('/\D/', '', $q)) >= 4) {

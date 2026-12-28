@@ -1,5 +1,9 @@
 <?php
 $stage = $stages[$deal->stage_id];
+if (class_exists(\Modules\Amo\Services\Bridge::class)) {
+    $stages = \Modules\Amo\Services\Bridge::stages($stages, \Modules\Amo\Services\Bridge::pipeline($stage->id));
+    $staff += array_intersect_key(\Modules\Amo\Services\Bridge::owners(), [$deal->user_id => true]);
+}
 $save  = "/app/deals/$deal->id";
 $tab   = 'main';
 $first = strtotime($deal->created_at);
@@ -83,6 +87,7 @@ $input = fn ($url, $name, $val, $attr = '') => '<input data-save="' . $url . '" 
             <?= $field('Переходов', '<b>' . count(array_filter($events, fn ($e) => $e->type === 'stage')) . '</b>') ?>
             <?= $field('Сообщений', '<b>' . count(array_filter($events, fn ($e) => $e->type === 'message')) . '</b>') ?>
         </div>
+        <?php if (class_exists(\Modules\Amo\Services\Bridge::class)) echo \Modules\Amo\Services\Bridge::details('leads', $deal); ?>
     </aside>
 
     <section class="feed">

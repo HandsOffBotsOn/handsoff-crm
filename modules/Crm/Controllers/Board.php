@@ -13,9 +13,19 @@ class Board extends Crm
     public function index(): string
     {
         $f     = array_filter($this->request->getGet(['q', 'stage', 'user', 'tag', 'from', 'to', 'task', 'company', 'contact', 'reason', 'source', 'kind']) ?? [], fn ($v) => is_string($v) && $v !== '');
+        $stages = Deals::stages();
+        $pipeline = $this->request->getGet('pipeline');
+        if (class_exists(\Modules\Amo\Services\Bridge::class) && is_string($pipeline) && $pipeline !== '') {
+            $selected = \Modules\Amo\Services\Bridge::stages($stages, $pipeline);
+            if ($selected) {
+                $stages = $selected;
+                $f['pipeline'] = $pipeline;
+            }
+        }
         $deals = Deals::find($f);
         $list  = $this->request->getGet('view') === 'list';
         $data  = ['deals' => $deals, 'f' => $f, 'list' => $list, 'tags' => crm('tags')->map([], 'name'), 'reasons' => crm('reasons')->map([], 'sort'), 'saved' => crm('filters')->where('user_id', Access::me()->id)->findAll()];
+        $data['stages'] = $stages;
         if ($list) {
             $sort = $this->request->getGet('sort') ?? '';
             $key  = ltrim($sort, '-');
