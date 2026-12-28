@@ -62,7 +62,14 @@ class Access
 
     public static function name(int|string|null $id): string
     {
-        return $id ? (self::staff()[$id]->name ?? 'Сотрудник') : 'Робот';
+        if (!$id) {
+            return 'Робот';
+        }
+        static $historical = null;
+        if (!isset(self::staff()[$id]) && class_exists(\Modules\Amo\Services\Bridge::class)) {
+            $historical ??= \Modules\Amo\Services\Bridge::owners();
+        }
+        return self::staff()[$id]->name ?? $historical[$id]->name ?? 'Сотрудник';
     }
 
     /** Ограничить выборку своими записями */

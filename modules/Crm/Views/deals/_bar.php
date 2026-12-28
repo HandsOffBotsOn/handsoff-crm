@@ -2,6 +2,8 @@
 /** Строка над воронкой и списком: переключатель вида, фильтр, итог, новая сделка */
 $url  = fn (array $q) => '/app/deals' . (($s = http_build_query(array_filter($q, fn ($v) => $v !== '' && $v !== null))) ? '?' . $s : '');
 $base = $f + ($list ? ['view' => 'list'] : []);
+$groups = class_exists(\Modules\Amo\Services\Bridge::class) ? \Modules\Amo\Services\Bridge::groups() : [];
+$owners = $staff + ($groups && $boss ? \Modules\Amo\Services\Bridge::owners() : []);
 $chips = [];
 $names = ['stage' => fn ($v) => $stages[$v]->name ?? '', 'user' => fn ($v) => $staff[$v]->name ?? '', 'tag' => fn ($v) => $tags[$v]->name ?? '', 'reason' => fn ($v) => $reasons[$v]->name ?? '', 'task' => fn ($v) => ['none' => 'Без задач', 'late' => 'Просрочены', 'today' => 'Задачи сегодня'][$v] ?? '',
     'from' => fn ($v) => 'с ' . crm_date($v, false), 'to' => fn ($v) => 'по ' . crm_date($v, false), 'source' => fn ($v) => $v, 'kind' => fn ($v) => ['open' => 'В работе', 'won' => 'Оплачено', 'lost' => 'Отказ'][$v] ?? '', 'company' => fn ($v) => 'Компания', 'contact' => fn ($v) => 'Контакт'];
@@ -30,8 +32,9 @@ ob_start(); ?>
     </div>
     <form class="filter-form" method="get" action="/app/deals">
         <?php if ($list): ?><input type="hidden" name="view" value="list"><?php endif ?>
+        <?php if (isset($f['pipeline'])): ?><input type="hidden" name="pipeline" value="<?= esc($f['pipeline']) ?>"><?php endif ?>
         <label>Этап<?= $sel('stage', 'Все этапы', array_map(fn ($s) => $s->name, $stages)) ?></label>
-        <?php if ($boss): ?><label>Менеджер<?= $sel('user', 'Все', array_map(fn ($s) => $s->name, $staff)) ?></label><?php endif ?>
+        <?php if ($boss): ?><label>Менеджер<?= $sel('user', 'Все', array_map(fn ($s) => $s->name, $owners)) ?></label><?php endif ?>
         <label>Тег<?= $sel('tag', 'Любой', array_map(fn ($s) => $s->name, $tags)) ?></label>
         <label>Причина отказа<?= $sel('reason', 'Любая', array_map(fn ($s) => $s->name, $reasons)) ?></label>
         <label>Задачи<?= $sel('task', 'Не важно', ['none' => 'Нет задач', 'late' => 'Просрочены', 'today' => 'На сегодня']) ?></label>
@@ -44,6 +47,9 @@ $mid = '<div class="modes"><a href="' . $url($f) . '" class="' . ($list ? '' : '
 $open  = array_filter($deals, fn ($d) => $d->kind === 'open');
 $total = crm_plural(count($deals), 'сделка', 'сделки', 'сделок') . ': <b>' . crm_money(array_sum(array_column($deals, 'budget'))) . '</b>';
 $right = '<details class="more"><summary title="Ещё">' . crm_icon('more') . '</summary><div>' . ($boss ? '<a href="/app/import">' . crm_icon('up') . 'Импорт</a>' : '') . (! \Modules\Crm\Services\Access::can('export') ? '' : '<a href="/app/deals/export?' . esc(http_build_query($f)) . '">' . crm_icon('down') . 'Экспорт</a>') . ($boss ? '<a href="/app/settings/pipeline">' . crm_icon('settings') . 'Настроить воронку</a>' : '') . '</div></details>' . '<button class="btn main" data-open="new-deal">' . crm_icon('plus') . 'Новая сделка</button>';
+if ($groups) {
+    $mid .= render('Amo::pipelines', compact('groups','base','url','f'));
+}
 $head  = 'Сделки';
 echo render('Crm::top', compact('head', 'mid', 'filter', 'chips', 'total', 'right', 'f') + get_defined_vars()); ?>
 

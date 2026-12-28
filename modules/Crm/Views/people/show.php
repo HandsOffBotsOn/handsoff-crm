@@ -14,6 +14,7 @@ $fs   = $c ? ['position' => 'Должность', 'phone' => 'Телефон', '
             <?php foreach ($fs as $k => $label): ?><label class="f"><span><?= $label ?></span><input data-save="<?= $url ?>" name="<?= $k ?>" value="<?= esc($row->$k ?? '') ?>" placeholder="..."></label><?php endforeach ?>
             <?php if ($people): ?><h3>Контакты</h3><?php foreach ($people as $p): ?><p class="person-head"><?= crm_face($p->name) ?><a href="/app/contacts/<?= $p->id ?>"><?= esc($p->name) ?></a><span class="dim"><?= esc($p->position) ?></span></p><?php endforeach; endif ?>
         </div>
+        <?php if (class_exists(\Modules\Amo\Services\Bridge::class)) echo \Modules\Amo\Services\Bridge::details($what, $row); ?>
     </aside>
     <section class="feed">
         <header class="feed-head"><h2>Сделки: <?= count($deals) ?></h2></header>

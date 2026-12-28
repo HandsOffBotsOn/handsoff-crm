@@ -2,6 +2,7 @@
 .workspace/
 
 # Environment & secrets
+/modules/Amo/Config/import.local.php
 .env
 .env.*
 !.env.example

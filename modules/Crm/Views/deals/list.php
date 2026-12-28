@@ -22,7 +22,7 @@ echo render('Crm::deals/_bar', get_defined_vars()) ?>
             <td><?= $d->company ? '<a href="/app/companies/' . $d->company_id . '">' . esc($d->company) . '</a>' : '' ?></td>
             <td><span class="stage" style="--c:<?= $stages[$d->stage_id]->color ?>"><?= esc($d->stage) ?></span></td>
             <td class="num"><?= crm_money($d->budget) ?></td>
-            <td><?= esc($staff[$d->user_id]->name ?? 'Не назначен') ?></td>
+            <td><?= esc($d->user_id ? \Modules\Crm\Services\Access::name($d->user_id) : 'Не назначен') ?></td>
             <td class="dim"><?= crm_date($d->created_at, false) ?></td>
             <td><?php if ($d->kind === 'open'): ?><em class="todo <?= ! $d->task ? 'none' : ($d->late ? 'late' : 'ok') ?>"><?= $d->task ? crm_date($d->task->due_at, false) : 'Нет задач' ?></em><?php elseif ($d->reason): ?><span class="dim"><?= esc($d->reason) ?></span><?php endif ?></td>
             <td><?php foreach ($d->tags as $t): ?><i class="tag" style="background:<?= $t->color ?>"><?= esc($t->name) ?></i> <?php endforeach ?></td>
